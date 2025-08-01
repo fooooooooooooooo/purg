@@ -1,0 +1,12 @@
+{
+  "name": "deleter",
+  "packageManager": "yarn@4.9.2",
+  "scripts": {
+    "start": "tsx src/main.ts"
+  },
+  "dependencies": {
+    "discord.js": "^14.21.0",
+    "dotenv": "^17.2.1",
+    "tsx": "^4.20.3"
+  }
+}
