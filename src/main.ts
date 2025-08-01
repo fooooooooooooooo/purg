@@ -28,7 +28,8 @@ client.on(Events.InteractionCreate, async (interaction) => {
 
     const channel = interaction.channel;
     if (!channel || !('messages' in channel)) {
-      return interaction.reply({ flags: MessageFlags.Ephemeral, content: 'can only be used in text channels' });
+      await interaction.reply({ flags: MessageFlags.Ephemeral, content: 'can only be used in text channels' });
+      return;
     }
 
     // load all messages in channel until the start and collect message ids if the author matches
@@ -62,7 +63,8 @@ client.on(Events.InteractionCreate, async (interaction) => {
     }
 
     if (matching.length === 0) {
-      return interaction.reply({ flags: MessageFlags.Ephemeral, content: 'no messages found' });
+      await interaction.reply({ flags: MessageFlags.Ephemeral, content: 'no messages found' });
+      return;
     }
 
     interaction.reply({ flags: MessageFlags.Ephemeral, content: `deleting ${matching.length} messages` });
