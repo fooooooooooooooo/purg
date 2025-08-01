@@ -4,6 +4,7 @@ import {
   GatewayIntentBits,
   Message,
   MessageFlags,
+  PermissionFlagsBits,
   REST,
   Routes,
   SlashCommandBuilder,
@@ -105,6 +106,7 @@ async function run() {
       new SlashCommandBuilder()
         .setName('purge')
         .setDescription('delete all messages from user')
+        .setDefaultMemberPermissions(PermissionFlagsBits.Administrator)
         .addStringOption((option) => option.setName('user').setDescription('user id').setRequired(true))
         .addIntegerOption((option) => option.setName('limit').setDescription('maximum number of messages to delete'))
         .addBooleanOption((option) => option.setName('dry-run').setDescription('dont delete messages, just count'))
